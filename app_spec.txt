@@ -1,0 +1,229 @@
+<project_specification>
+  <project_name>PhotoSnap MVP - Simple Photo Feed</project_name>
+
+  <overview>
+    Build PhotoSnap: a minimal Instagram-style app where users can sign in with email/password, upload photos with optional captions, browse a global feed ordered by recency, like/unlike posts, and view their own uploads. Keep scope lean to validate the single loop of login → browse → upload → like.
+  </overview>
+
+  <technology_stack>
+    <frontend>
+      <framework>Next.js 16 (App Router, Server Components, Server Actions)</framework>
+      <styling>Tailwind CSS + shadcn/ui</styling>
+      <state_management>React hooks</state_management>
+      <routing>App Router with protected routes</routing>
+      <upload>Uploadthing (or Cloudflare R2 fallback)</upload>
+    </frontend>
+    <backend>
+      <runtime>Next.js server actions + route handlers</runtime>
+      <database>SQLite locally, Turso for production</database>
+      <orm>Drizzle ORM (SQLite adapter)</orm>
+      <auth>Auth.js (NextAuth v5) Credentials provider</auth>
+    </backend>
+    <communication>
+      <api>Server Actions for mutations; route handlers for auth</api>
+      <transport>Standard HTTP; no SSE or websockets needed</transport>
+    </communication>
+  </technology_stack>
+
+  <prerequisites>
+    <environment_setup>
+      - .env with Auth.js secrets (NEXTAUTH_SECRET), Turso/SQLite connection, Uploadthing keys
+      - shadcn/ui initialized (`npx shadcn@latest init`) and components added (button, card, input, avatar, skeleton)
+      - npm/pnpm dependencies installed
+      - Image storage bucket or Uploadthing ready for uploads
+    </environment_setup>
+  </prerequisites>
+
+  <core_features>
+    <authentication>
+      - Email/password signup & login (Credentials provider)
+      - Sessions stored via Drizzle adapter
+      - Protect /feed, /upload, /my-posts via middleware
+    </authentication>
+
+    <photo_upload>
+      - Upload image file + optional caption via Uploadthing
+      - Store image URL and caption in DB
+      - Basic validation (file type/size)
+    </photo_upload>
+
+    <feed>
+      - Global feed of all photos, newest first
+      - Simple pagination (no infinite scroll)
+      - Shows author, caption, like count, timestamp, image
+    </feed>
+
+    <likes>
+      - Toggle like/unlike per post (1 like per user per post)
+      - Optimistic UI feedback
+    </likes>
+
+    <my_posts>
+      - List of photos uploaded by the signed-in user
+      - Same card layout as feed
+    </my_posts>
+
+    <responsive_design>
+      - Mobile-first layout
+      - Bottom nav: Feed, Upload, My Posts
+      - Uses shadcn/ui primitives consistently
+    </responsive_design>
+
+    <out_of_scope>
+      - Follows, comments, stories, DMs, hashtags/search, filters, profile editing/avatar upload, notifications, infinite scroll
+    </out_of_scope>
+  </core_features>
+
+  <database_schema>
+    <tables>
+      <users>
+        - id (text, pk), email (unique, not null), name (optional), password (hashed, not null), image (optional), created_at (timestamp default now)
+      </users>
+
+      <posts>
+        - id (text, pk, default uuid), user_id (fk users.id cascade), image_url (not null), caption (optional), created_at (timestamp default now)
+        - indexes: created_at desc, user_id
+      </posts>
+
+      <likes>
+        - id (text, pk, default uuid), post_id (fk posts.id cascade), user_id (fk users.id cascade), created_at (timestamp default now)
+        - unique index on (post_id, user_id)
+        - index on post_id
+      </likes>
+    </tables>
+  </database_schema>
+
+  <api_endpoints_summary>
+    <auth>
+      - POST /api/auth/[...nextauth] (Auth.js credentials)
+    </auth>
+
+    <posts>
+      - Server Action: createPost(imageUrl, caption)
+      - GET /feed (page.tsx server component reads posts with pagination)
+      - GET /my-posts (filtered by session user)
+    </posts>
+
+    <likes>
+      - Server Action: toggleLike(postId)
+    </likes>
+  </api_endpoints_summary>
+
+  <ui_layout>
+    <main_structure>
+      - Header with app title and user/profile affordance
+      - Feed list of PostCard components (image, caption, likes, author, time)
+      - Bottom nav with three actions: Feed, Upload, My Posts
+    </main_structure>
+
+    <pages>
+      - / (landing, unauthenticated message + sign-in CTA)
+      - /feed (main feed)
+      - /upload (upload form: image picker + caption input + submit)
+      - /my-posts (user’s own uploads)
+    </pages>
+
+    <components>
+      - PostCard: image, caption, author, relative time, like count, like button
+      - LikeButton: toggles heart state and count
+      - Navbar: bottom navigation icons/labels
+      - Form inputs: shadcn/ui button, input, card, avatar, skeleton for loading
+    </components>
+  </ui_layout>
+
+  <design_system>
+    <style>
+      - Tailwind + shadcn/ui defaults; keep theme minimal
+      - Mobile-first spacing, single-column feed; allow 2-3 columns on desktop
+      - Use Avatar for user display where needed
+      - Consistent use of Button/Input/Card/Skeleton from shadcn/ui
+    </style>
+  </design_system>
+
+  <key_interactions>
+    <user_flow>
+      1. Visit app → sign up / login with email/password
+      2. Browse feed (newest first)
+      3. Tap "+" or Upload to add photo + caption; submit
+      4. See post appear in feed; like/unlike posts
+      5. Open My Posts to review own uploads
+    </user_flow>
+  </key_interactions>
+
+  <implementation_steps>
+    <step number="1">
+      <title>Project setup</title>
+      <tasks>
+        - Configure env (.env) for Auth.js, Turso/SQLite, Uploadthing
+        - Initialize shadcn/ui and add button, card, input, avatar, skeleton
+        - Create Drizzle client and schema (users, posts, likes)
+      </tasks>
+    </step>
+
+    <step number="2">
+      <title>Auth</title>
+      <tasks>
+        - Implement Auth.js credentials provider with bcrypt hashing
+        - Middleware to protect /feed, /upload, /my-posts
+        - Session retrieval helper in server components/actions
+      </tasks>
+    </step>
+
+    <step number="3">
+      <title>Upload</title>
+      <tasks>
+        - Uploadthing setup for image uploads
+        - Server Action createPost(imageUrl, caption)
+        - Form UI with validation and success/error states
+      </tasks>
+    </step>
+
+    <step number="4">
+      <title>Feed & likes</title>
+      <tasks>
+        - Feed query (posts with author and like counts) ordered by created_at desc
+        - PostCard UI with like button and counts
+        - toggleLike(postId) action with optimistic update
+        - Basic pagination (e.g., limit/offset or cursor)
+      </tasks>
+    </step>
+
+    <step number="5">
+      <title>My Posts</title>
+      <tasks>
+        - Filter posts by session user
+        - Reuse PostCard component
+      </tasks>
+    </step>
+
+    <step number="6">
+      <title>Polish</title>
+      <tasks>
+        - Responsive layout and bottom nav
+        - Loading states with Skeleton
+        - Basic empty states and error handling
+      </tasks>
+    </step>
+  </implementation_steps>
+
+  <success_criteria>
+    <functionality>
+      - Users can sign up/login, upload a photo with caption, see it in feed, like/unlike posts, and view their own posts
+      - Likes enforce single like per user per post
+      - Feed shows newest-first ordering with pagination
+    </functionality>
+
+    <user_experience>
+      - Mobile-first UI with bottom nav; works cleanly on desktop
+      - Consistent shadcn/ui components; fast upload/like interactions
+      - Simple landing page explaining value prop
+    </user_experience>
+
+    <metrics>
+      - 10 test users each upload ≥3 photos
+      - 80% of signups complete an upload
+      - 50% of users like at least one post
+      - 30% 7-day return rate (manual observation acceptable for MVP)
+    </metrics>
+  </success_criteria>
+</project_specification>

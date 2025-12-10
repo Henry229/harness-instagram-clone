@@ -1,0 +1,746 @@
+[
+  {
+    "category": "functional",
+    "description": "User can sign up with email and password - complete registration flow",
+    "steps": [
+      "Step 1: Navigate to the landing page /",
+      "Step 2: Click on 'Sign Up' or 'Get Started' button",
+      "Step 3: Fill in email field with valid email format",
+      "Step 4: Fill in password field with minimum 8 characters",
+      "Step 5: Fill in confirm password field with matching password",
+      "Step 6: Click 'Create Account' button",
+      "Step 7: Verify loading state appears during submission",
+      "Step 8: Verify successful registration message appears",
+      "Step 9: Verify user is automatically redirected to /feed",
+      "Step 10: Verify user session is active by checking header shows user info",
+      "Step 11: Verify user can access protected routes like /upload"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "User can login with existing credentials - complete authentication flow",
+    "steps": [
+      "Step 1: Navigate to the landing page /",
+      "Step 2: Click on 'Sign In' or 'Login' button",
+      "Step 3: Enter registered email address",
+      "Step 4: Enter correct password",
+      "Step 5: Click 'Sign In' button",
+      "Step 6: Verify loading indicator appears",
+      "Step 7: Verify successful login redirects to /feed",
+      "Step 8: Verify session is active in header/navbar",
+      "Step 9: Verify protected routes are accessible",
+      "Step 10: Refresh the page and verify session persists"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "User sees validation errors for invalid signup input",
+    "steps": [
+      "Step 1: Navigate to signup page",
+      "Step 2: Leave email field empty and try to submit",
+      "Step 3: Verify email required error appears",
+      "Step 4: Enter invalid email format (e.g., 'notanemail')",
+      "Step 5: Verify invalid email format error appears",
+      "Step 6: Enter valid email but leave password empty",
+      "Step 7: Verify password required error appears",
+      "Step 8: Enter password less than 8 characters",
+      "Step 9: Verify password minimum length error appears",
+      "Step 10: Enter valid password but mismatched confirm password",
+      "Step 11: Verify passwords must match error appears"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "User cannot signup with already registered email",
+    "steps": [
+      "Step 1: Navigate to signup page",
+      "Step 2: Enter an email that is already registered",
+      "Step 3: Enter valid password and confirm password",
+      "Step 4: Click submit button",
+      "Step 5: Verify error message shows email already exists",
+      "Step 6: Verify user stays on signup page",
+      "Step 7: Verify form fields retain entered values except password"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "User sees appropriate error for wrong login credentials",
+    "steps": [
+      "Step 1: Navigate to login page",
+      "Step 2: Enter valid email but wrong password",
+      "Step 3: Click sign in button",
+      "Step 4: Verify error message shows invalid credentials",
+      "Step 5: Enter non-existent email",
+      "Step 6: Enter any password",
+      "Step 7: Click sign in button",
+      "Step 8: Verify error message for invalid credentials",
+      "Step 9: Verify no sensitive info is leaked in error message",
+      "Step 10: Verify form allows retry without page refresh"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Protected routes redirect unauthenticated users to login",
+    "steps": [
+      "Step 1: Ensure no user is logged in (clear session/cookies)",
+      "Step 2: Try to access /feed directly",
+      "Step 3: Verify redirect to login/landing page",
+      "Step 4: Try to access /upload directly",
+      "Step 5: Verify redirect to login/landing page",
+      "Step 6: Try to access /my-posts directly",
+      "Step 7: Verify redirect to login/landing page",
+      "Step 8: Verify appropriate message shown about authentication required",
+      "Step 9: Login with valid credentials",
+      "Step 10: Verify all protected routes now accessible"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "User can logout and session is properly terminated",
+    "steps": [
+      "Step 1: Login with valid credentials",
+      "Step 2: Navigate to /feed and verify access",
+      "Step 3: Find and click logout button/link",
+      "Step 4: Verify user is redirected to landing page",
+      "Step 5: Verify header no longer shows user info",
+      "Step 6: Try to access /feed",
+      "Step 7: Verify redirect back to login",
+      "Step 8: Refresh browser and verify session is cleared",
+      "Step 9: Verify localStorage/cookies are cleared appropriately",
+      "Step 10: Login again and verify new session works"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "User can upload a photo with caption - complete upload flow",
+    "steps": [
+      "Step 1: Login and navigate to /upload",
+      "Step 2: Verify upload form is displayed",
+      "Step 3: Click file input to select image",
+      "Step 4: Select a valid image file (jpg/png)",
+      "Step 5: Verify image preview is displayed",
+      "Step 6: Enter a caption in the caption field",
+      "Step 7: Click 'Post' or 'Upload' button",
+      "Step 8: Verify loading/uploading state is shown",
+      "Step 9: Verify success message appears",
+      "Step 10: Verify redirect to /feed or /my-posts",
+      "Step 11: Verify the new post appears in the feed with correct image and caption"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "User can upload a photo without caption",
+    "steps": [
+      "Step 1: Login and navigate to /upload",
+      "Step 2: Select a valid image file",
+      "Step 3: Leave caption field empty",
+      "Step 4: Click upload/post button",
+      "Step 5: Verify upload succeeds",
+      "Step 6: Navigate to /feed",
+      "Step 7: Verify post appears without caption displayed",
+      "Step 8: Verify author name is still shown",
+      "Step 9: Verify timestamp is displayed",
+      "Step 10: Verify like button is functional on caption-less post"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Upload validates file type and rejects invalid files",
+    "steps": [
+      "Step 1: Login and navigate to /upload",
+      "Step 2: Try to select a non-image file (e.g., .txt, .pdf)",
+      "Step 3: Verify file is rejected or error message shown",
+      "Step 4: Try to select a file that exceeds size limit",
+      "Step 5: Verify appropriate error message about file size",
+      "Step 6: Select valid image file (jpg)",
+      "Step 7: Verify file is accepted",
+      "Step 8: Select valid image file (png)",
+      "Step 9: Verify file is accepted",
+      "Step 10: Verify upload form shows file validation rules"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Upload form shows proper loading and error states",
+    "steps": [
+      "Step 1: Login and navigate to /upload",
+      "Step 2: Select a valid image file",
+      "Step 3: Add a caption",
+      "Step 4: Click upload button",
+      "Step 5: Verify upload button is disabled during upload",
+      "Step 6: Verify loading spinner or progress indicator appears",
+      "Step 7: Verify form fields are disabled during upload",
+      "Step 8: Simulate network error (disconnect)",
+      "Step 9: Verify error message is displayed",
+      "Step 10: Verify retry option is available",
+      "Step 11: Reconnect and verify retry works"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Feed displays all posts in newest-first order",
+    "steps": [
+      "Step 1: Login as user and upload 3 posts with different times",
+      "Step 2: Navigate to /feed",
+      "Step 3: Verify all 3 posts are visible",
+      "Step 4: Verify posts are ordered newest first",
+      "Step 5: Upload another post",
+      "Step 6: Navigate back to /feed",
+      "Step 7: Verify newest post appears at top",
+      "Step 8: Login as different user and upload a post",
+      "Step 9: Login back as first user",
+      "Step 10: Navigate to /feed",
+      "Step 11: Verify other user's post also appears in feed at correct position"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Feed pagination works correctly with limit/offset",
+    "steps": [
+      "Step 1: Ensure database has at least 15 posts",
+      "Step 2: Navigate to /feed (page 1)",
+      "Step 3: Verify first page shows correct number of posts (e.g., 10)",
+      "Step 4: Scroll to bottom and find pagination controls",
+      "Step 5: Click 'Next' or page 2 button",
+      "Step 6: Verify URL updates to reflect page 2",
+      "Step 7: Verify different posts are shown",
+      "Step 8: Verify no duplicate posts between pages",
+      "Step 9: Click 'Previous' or page 1 button",
+      "Step 10: Verify original posts are shown again",
+      "Step 11: Navigate directly to page via URL parameter"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "PostCard displays all required information correctly",
+    "steps": [
+      "Step 1: Create a post with known caption",
+      "Step 2: Navigate to /feed",
+      "Step 3: Find the created post card",
+      "Step 4: Verify image is displayed and loads correctly",
+      "Step 5: Verify caption text is shown",
+      "Step 6: Verify author name is displayed",
+      "Step 7: Verify relative timestamp is shown (e.g., '2 minutes ago')",
+      "Step 8: Verify like count is displayed",
+      "Step 9: Verify like button is present and functional",
+      "Step 10: Verify avatar/author image displays correctly"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "User can like a post - toggle like functionality",
+    "steps": [
+      "Step 1: Login and navigate to /feed",
+      "Step 2: Find a post that user hasn't liked",
+      "Step 3: Note the current like count",
+      "Step 4: Click the like/heart button",
+      "Step 5: Verify optimistic UI updates immediately",
+      "Step 6: Verify like count increases by 1",
+      "Step 7: Verify heart icon changes to filled/liked state",
+      "Step 8: Refresh the page",
+      "Step 9: Verify like is persisted (count and icon state)",
+      "Step 10: Click like button again to unlike",
+      "Step 11: Verify count decreases and icon returns to unliked state"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "User cannot like same post multiple times (one like per user per post)",
+    "steps": [
+      "Step 1: Login and navigate to /feed",
+      "Step 2: Find a post and note like count",
+      "Step 3: Click like button once",
+      "Step 4: Verify count increases by 1",
+      "Step 5: Rapidly click like button multiple times",
+      "Step 6: Verify count only toggles between liked/unliked",
+      "Step 7: Verify no duplicate likes are created",
+      "Step 8: Check database directly for like count accuracy",
+      "Step 9: Refresh page and verify accurate count",
+      "Step 10: Login as different user and like same post",
+      "Step 11: Verify total like count reflects both users"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "User can like their own posts",
+    "steps": [
+      "Step 1: Login and upload a new post",
+      "Step 2: Navigate to /feed",
+      "Step 3: Find user's own post",
+      "Step 4: Verify like button is present on own post",
+      "Step 5: Click like button",
+      "Step 6: Verify like is registered",
+      "Step 7: Verify count increases",
+      "Step 8: Navigate to /my-posts",
+      "Step 9: Verify like count is consistent",
+      "Step 10: Unlike the post from /my-posts page"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "My Posts page shows only current user's uploads",
+    "steps": [
+      "Step 1: Login as User A and upload 2 posts",
+      "Step 2: Login as User B and upload 3 posts",
+      "Step 3: Navigate to /my-posts as User B",
+      "Step 4: Verify exactly 3 posts are shown (User B's posts)",
+      "Step 5: Verify User A's posts are NOT visible",
+      "Step 6: Verify posts are ordered newest first",
+      "Step 7: Verify same PostCard layout as feed",
+      "Step 8: Login as User A",
+      "Step 9: Navigate to /my-posts",
+      "Step 10: Verify exactly 2 posts are shown (User A's posts)",
+      "Step 11: Verify User B's posts are NOT visible"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "My Posts empty state when user has no uploads",
+    "steps": [
+      "Step 1: Create a new user account",
+      "Step 2: Login with new account",
+      "Step 3: Navigate to /my-posts",
+      "Step 4: Verify empty state message is displayed",
+      "Step 5: Verify message suggests uploading first photo",
+      "Step 6: Verify link/button to upload page is present",
+      "Step 7: Click upload link",
+      "Step 8: Upload a photo",
+      "Step 9: Navigate back to /my-posts",
+      "Step 10: Verify empty state is replaced with the new post"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Feed empty state when no posts exist",
+    "steps": [
+      "Step 1: Ensure database is empty or clear all posts",
+      "Step 2: Login with any user",
+      "Step 3: Navigate to /feed",
+      "Step 4: Verify empty state message is displayed",
+      "Step 5: Verify message is friendly and encouraging",
+      "Step 6: Verify link to upload page is present",
+      "Step 7: Upload a photo via the link",
+      "Step 8: Navigate back to /feed",
+      "Step 9: Verify post appears and empty state is gone",
+      "Step 10: Verify feed functions normally"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Bottom navigation works correctly on all pages",
+    "steps": [
+      "Step 1: Login and navigate to /feed",
+      "Step 2: Verify bottom navigation is visible",
+      "Step 3: Verify Feed icon/button is highlighted as active",
+      "Step 4: Click Upload nav item",
+      "Step 5: Verify navigation to /upload",
+      "Step 6: Verify Upload nav item is highlighted",
+      "Step 7: Click My Posts nav item",
+      "Step 8: Verify navigation to /my-posts",
+      "Step 9: Verify My Posts nav item is highlighted",
+      "Step 10: Click Feed nav item",
+      "Step 11: Verify back on /feed with Feed highlighted"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Header displays app title and user info when logged in",
+    "steps": [
+      "Step 1: Navigate to landing page (unauthenticated)",
+      "Step 2: Verify app title 'PhotoSnap' is displayed in header",
+      "Step 3: Verify login/signup buttons are visible",
+      "Step 4: Login with valid credentials",
+      "Step 5: Verify header updates to show user info",
+      "Step 6: Verify user's name or email is displayed",
+      "Step 7: Verify avatar/profile image is shown if available",
+      "Step 8: Verify logout option is accessible",
+      "Step 9: Navigate between pages",
+      "Step 10: Verify header remains consistent across all pages"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Landing page shows value proposition and auth CTAs",
+    "steps": [
+      "Step 1: Navigate to / while logged out",
+      "Step 2: Verify hero section with app value proposition",
+      "Step 3: Verify prominent Sign Up CTA button",
+      "Step 4: Verify Sign In option for existing users",
+      "Step 5: Verify app logo/branding is displayed",
+      "Step 6: Verify page is visually appealing",
+      "Step 7: Click Sign Up CTA",
+      "Step 8: Verify navigation to signup form",
+      "Step 9: Go back and click Sign In",
+      "Step 10: Verify navigation to login form"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Session persists across page refreshes and navigation",
+    "steps": [
+      "Step 1: Login with valid credentials",
+      "Step 2: Navigate to /feed",
+      "Step 3: Hard refresh the page (Ctrl+Shift+R)",
+      "Step 4: Verify still logged in",
+      "Step 5: Navigate to /upload",
+      "Step 6: Hard refresh",
+      "Step 7: Verify still logged in",
+      "Step 8: Close browser tab",
+      "Step 9: Reopen app in new tab",
+      "Step 10: Verify session is still active",
+      "Step 11: Verify can access protected routes"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Relative timestamps update appropriately",
+    "steps": [
+      "Step 1: Upload a new post",
+      "Step 2: Navigate to /feed immediately",
+      "Step 3: Verify timestamp shows 'just now' or 'seconds ago'",
+      "Step 4: Wait 1 minute",
+      "Step 5: Refresh the page",
+      "Step 6: Verify timestamp shows '1 minute ago'",
+      "Step 7: Note timestamps on older posts",
+      "Step 8: Verify older posts show hours/days ago appropriately",
+      "Step 9: Verify timestamp format is consistent",
+      "Step 10: Verify timestamps are human-readable"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Mobile-first responsive layout on small screens",
+    "steps": [
+      "Step 1: Set viewport to mobile size (375px width)",
+      "Step 2: Navigate to landing page",
+      "Step 3: Take screenshot",
+      "Step 4: Verify single column layout",
+      "Step 5: Verify text is readable without horizontal scroll",
+      "Step 6: Navigate to /feed",
+      "Step 7: Verify feed displays in single column",
+      "Step 8: Verify images scale appropriately",
+      "Step 9: Verify bottom navigation is clearly visible",
+      "Step 10: Verify touch targets are minimum 44px",
+      "Step 11: Verify no horizontal overflow"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Desktop layout with multi-column feed",
+    "steps": [
+      "Step 1: Set viewport to desktop size (1200px width)",
+      "Step 2: Navigate to /feed",
+      "Step 3: Take screenshot",
+      "Step 4: Verify 2-3 column layout for feed",
+      "Step 5: Verify proper spacing between columns",
+      "Step 6: Verify images maintain aspect ratio",
+      "Step 7: Navigate to /upload",
+      "Step 8: Verify form is centered with reasonable max-width",
+      "Step 9: Navigate to /my-posts",
+      "Step 10: Verify consistent multi-column layout",
+      "Step 11: Verify hover states work on desktop"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "shadcn/ui Button component used consistently",
+    "steps": [
+      "Step 1: Navigate to landing page",
+      "Step 2: Verify CTA buttons use shadcn/ui styling",
+      "Step 3: Verify consistent border radius",
+      "Step 4: Navigate to signup form",
+      "Step 5: Verify submit button matches design system",
+      "Step 6: Navigate to /upload",
+      "Step 7: Verify upload button uses same component",
+      "Step 8: Check button hover states",
+      "Step 9: Check button disabled states",
+      "Step 10: Verify button sizing is consistent across app"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "shadcn/ui Card component used for PostCard",
+    "steps": [
+      "Step 1: Navigate to /feed with posts",
+      "Step 2: Inspect PostCard styling",
+      "Step 3: Verify cards use shadcn/ui Card component",
+      "Step 4: Verify consistent border and shadow",
+      "Step 5: Verify consistent padding and spacing",
+      "Step 6: Verify card content alignment",
+      "Step 7: Navigate to /my-posts",
+      "Step 8: Verify same card styling is used",
+      "Step 9: Check card on different screen sizes",
+      "Step 10: Verify cards maintain visual hierarchy"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "shadcn/ui Input component used in forms",
+    "steps": [
+      "Step 1: Navigate to login form",
+      "Step 2: Verify email input uses shadcn/ui styling",
+      "Step 3: Verify password input uses same styling",
+      "Step 4: Check focus states on inputs",
+      "Step 5: Check error states styling",
+      "Step 6: Navigate to signup form",
+      "Step 7: Verify consistent input styling",
+      "Step 8: Navigate to /upload",
+      "Step 9: Verify caption input uses same component",
+      "Step 10: Verify placeholder text styling",
+      "Step 11: Verify input label styling"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Loading states use shadcn/ui Skeleton component",
+    "steps": [
+      "Step 1: Throttle network to slow 3G",
+      "Step 2: Navigate to /feed",
+      "Step 3: Verify skeleton loading states appear",
+      "Step 4: Verify skeletons match card layout",
+      "Step 5: Verify skeleton animation is smooth",
+      "Step 6: Wait for content to load",
+      "Step 7: Verify smooth transition from skeleton to content",
+      "Step 8: Navigate to /my-posts",
+      "Step 9: Verify skeleton states while loading",
+      "Step 10: Verify consistent skeleton styling throughout app"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Avatar component displays user profile images",
+    "steps": [
+      "Step 1: Navigate to /feed with posts from multiple users",
+      "Step 2: Verify Avatar component is used for author display",
+      "Step 3: Verify fallback initials when no image",
+      "Step 4: Verify consistent avatar sizing",
+      "Step 5: Verify avatar shape (rounded)",
+      "Step 6: Navigate to header area",
+      "Step 7: Verify user avatar in header if applicable",
+      "Step 8: Check avatar on different post cards",
+      "Step 9: Verify alt text for accessibility",
+      "Step 10: Verify avatar colors are consistent"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Bottom navigation follows mobile app conventions",
+    "steps": [
+      "Step 1: Navigate to /feed on mobile viewport",
+      "Step 2: Verify bottom nav is fixed to bottom",
+      "Step 3: Verify nav has exactly 3 items",
+      "Step 4: Verify icons are clear and recognizable",
+      "Step 5: Verify labels are present under icons",
+      "Step 6: Verify active state is clearly visible",
+      "Step 7: Verify sufficient contrast for icons",
+      "Step 8: Verify tap targets are large enough",
+      "Step 9: Verify nav doesn't overlap content",
+      "Step 10: Verify nav height is appropriate"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Typography hierarchy is clear and consistent",
+    "steps": [
+      "Step 1: Navigate through all pages",
+      "Step 2: Verify heading sizes are hierarchical (h1 > h2 > h3)",
+      "Step 3: Verify body text is readable (min 16px)",
+      "Step 4: Verify line height is comfortable",
+      "Step 5: Verify font family is consistent",
+      "Step 6: Verify text contrast meets WCAG AA",
+      "Step 7: Verify caption text is appropriately smaller",
+      "Step 8: Verify timestamp text styling",
+      "Step 9: Verify link styling is distinguishable",
+      "Step 10: Take screenshot for typography audit"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Like button has clear visual states",
+    "steps": [
+      "Step 1: Navigate to /feed with posts",
+      "Step 2: Find an unliked post",
+      "Step 3: Verify heart icon is outlined/empty",
+      "Step 4: Hover over like button (desktop)",
+      "Step 5: Verify hover state change",
+      "Step 6: Click to like",
+      "Step 7: Verify heart fills with color (red)",
+      "Step 8: Verify animation on like action",
+      "Step 9: Verify like count updates visually",
+      "Step 10: Click to unlike",
+      "Step 11: Verify heart returns to outlined state"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Upload form is visually clean and intuitive",
+    "steps": [
+      "Step 1: Navigate to /upload",
+      "Step 2: Verify form has clear visual hierarchy",
+      "Step 3: Verify image upload area is prominent",
+      "Step 4: Verify dropzone has clear visual indication",
+      "Step 5: Verify caption input is clearly labeled",
+      "Step 6: Verify submit button is prominent",
+      "Step 7: Select an image",
+      "Step 8: Verify preview is displayed attractively",
+      "Step 9: Verify form doesn't feel cluttered",
+      "Step 10: Take screenshot for design review"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Error states are visually distinct and helpful",
+    "steps": [
+      "Step 1: Navigate to login form",
+      "Step 2: Submit with empty fields",
+      "Step 3: Verify error text is red/distinct color",
+      "Step 4: Verify error text is near relevant field",
+      "Step 5: Verify input border changes to error state",
+      "Step 6: Navigate to upload",
+      "Step 7: Try to submit without image",
+      "Step 8: Verify error indication",
+      "Step 9: Verify errors don't cause layout shift",
+      "Step 10: Verify errors are readable and helpful"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Database cascade delete works when user is deleted",
+    "steps": [
+      "Step 1: Create a new user",
+      "Step 2: Upload 2 posts as this user",
+      "Step 3: Like posts from other users",
+      "Step 4: Verify posts and likes exist in database",
+      "Step 5: Delete the user from database",
+      "Step 6: Verify user's posts are deleted (cascade)",
+      "Step 7: Verify user's likes are deleted (cascade)",
+      "Step 8: Verify other users' posts still exist",
+      "Step 9: Verify feed displays correctly after deletion",
+      "Step 10: Verify no orphaned records remain"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Post deletion cascades likes correctly",
+    "steps": [
+      "Step 1: Create a post",
+      "Step 2: Have multiple users like the post",
+      "Step 3: Verify likes exist in database",
+      "Step 4: Delete the post",
+      "Step 5: Verify post is removed from feed",
+      "Step 6: Verify all associated likes are deleted",
+      "Step 7: Verify no orphaned like records",
+      "Step 8: Verify other posts' likes are unaffected",
+      "Step 9: Verify feed refreshes correctly",
+      "Step 10: Verify database integrity"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Password is properly hashed and not stored in plain text",
+    "steps": [
+      "Step 1: Create a new user with known password 'TestPass123'",
+      "Step 2: Query database for user record",
+      "Step 3: Verify password field contains hashed value",
+      "Step 4: Verify hash is NOT equal to plain text password",
+      "Step 5: Verify hash appears to be bcrypt format",
+      "Step 6: Login with correct password succeeds",
+      "Step 7: Login with wrong password fails",
+      "Step 8: Verify hash is different for same password on new user",
+      "Step 9: Verify password field is never returned in API responses",
+      "Step 10: Verify password is not logged anywhere"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Consistent spacing and padding throughout app",
+    "steps": [
+      "Step 1: Navigate through landing page",
+      "Step 2: Measure/note padding values",
+      "Step 3: Navigate to /feed",
+      "Step 4: Verify consistent padding pattern",
+      "Step 5: Navigate to /upload",
+      "Step 6: Verify form uses consistent spacing",
+      "Step 7: Navigate to /my-posts",
+      "Step 8: Verify grid gap matches feed",
+      "Step 9: Check header padding consistency",
+      "Step 10: Verify Tailwind spacing scale is used consistently"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Optimistic UI for likes provides instant feedback",
+    "steps": [
+      "Step 1: Login and navigate to /feed",
+      "Step 2: Open browser dev tools network tab",
+      "Step 3: Throttle network to slow 3G",
+      "Step 4: Click like button on a post",
+      "Step 5: Verify UI updates immediately (before server response)",
+      "Step 6: Verify like count increments instantly",
+      "Step 7: Verify heart icon fills instantly",
+      "Step 8: Wait for server response",
+      "Step 9: Verify UI state matches server state",
+      "Step 10: Click unlike and verify same instant feedback",
+      "Step 11: Verify no flicker when server confirms"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Image URLs are properly stored and retrieved",
+    "steps": [
+      "Step 1: Upload an image",
+      "Step 2: Note the returned image URL",
+      "Step 3: Navigate to /feed",
+      "Step 4: Inspect image src attribute",
+      "Step 5: Verify URL matches expected Uploadthing format",
+      "Step 6: Open image URL directly in browser",
+      "Step 7: Verify image loads correctly",
+      "Step 8: Check database for image_url field",
+      "Step 9: Verify URL is stored correctly",
+      "Step 10: Verify no broken image icons in feed"
+    ],
+    "passes": true
+  }
+]
